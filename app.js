@@ -23,7 +23,7 @@ const ask=(t,cb,input)=>{dlg={t,cb,input};R()};
 const say=m=>{msg=m;R()};
 
 /* ---------- views ---------- */
-const lockUI=m=>`<div class="lock"><h1>FeeDesk</h1><p class="mut">${m==='setup'?'Create a 4–6 digit PIN. The PIN locks the app. It does not encrypt your data.':'Enter your PIN'}</p><input id="p1" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="PIN">${m==='setup'?'<input id="p2" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Confirm PIN">':''}<button onclick="A.${m==='setup'?'setPin':'login'}()">${m==='setup'?'Create PIN':'Unlock'}</button><div class="err">${esc(msg)}</div></div>`;
+const lockUI=m=>`<div class="lock"><h1>FeeDesk</h1><p class="mut">${m==='setup'?'Create a 4–6 digit PIN. The PIN locks the app.':'Enter your PIN'}</p><input id="p1" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="PIN">${m==='setup'?'<input id="p2" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Confirm PIN">':''}<button onclick="A.${m==='setup'?'setPin':'login'}()">${m==='setup'?'Create PIN':'Unlock'}</button><div class="err">${esc(msg)}</div></div>`;
 const card=(a,b)=>`<div class="card"><span>${a}</span><b>${b}</b></div>`;
 const badge=(s,k)=>{const t=status(s,k);return`<span class="${t==='Paid'?'ok':t==='N/A'?'mut':'bad'}">${t}</span>`};
 const payRow=p=>{const s=find(p.sid);return`<div class="row ${p.void?'void':''}"><div><b>${esc(s?s.name:'?')}</b><br><span class="mut">${CN[p.cat]} · ${p.date} · ${p.method}${p.ref?' · '+esc(p.ref):''}</span></div><b>${cur(p.amt)}</b></div>`};
